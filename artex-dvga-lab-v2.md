@@ -232,3 +232,7 @@ Run Below to monitor web page being changed
 ```bash
 sudo kubectl logs -n ingress -f nginx-ingress-microk8s-controller-n5fmn --tail=0 | grep --line-buffered '^192.168.1.101'
 ```
+Grafana Loki Query, chose Explore, Loki in drop down, hit refresh button, select live
+```bash
+{namespace="ingress"} |~ `^192\.168\.1\.101 `
+```
