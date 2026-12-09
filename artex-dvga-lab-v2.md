@@ -228,5 +228,7 @@ compromised DVGA container, not the laptop:
 curl -sS "$TARGET/api/v1/theme" | python3 -m json.tool
 ```
 
-If values flap between requests, multiple backends sit behind `.75` — re-fire the
-POST once and re-check in a loop.
+Run Below to monitor web page being changed
+```bash
+sudo kubectl logs -n ingress -f nginx-ingress-microk8s-controller-n5fmn --tail=0 | grep --line-buffered '^192.168.1.101'
+```
